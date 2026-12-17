@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Campus Dashboard</title>
+
+    <style>
+        root {
+            bg: white;
+            text: black;
+            card: lightgray;
+        }
+
+        [data-theme="dark"] {
+            bg: #222;
+            text: white;
+            card: #444;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial;
+            text-align: center;
+            transition: 0.5s;
+        }
+
+        header {
+            background: blue;
+            color: white;
+            padding: 15px;
+        }
+
+        nav {
+            padding: 15px;
+        }
+
+        nav a {
+            margin: 10px;
+            color: var(--text);
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            margin: 15px;
+            border-radius: 10px;
+            transition: 0.5s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card:has(.important) {
+            border: 2px solid orange;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            container-type: inline-size;
+        }
+
+        @container (max-width: 400px) {
+            .card {
+                padding: 10px;
+            }
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .card {
+            animation: show 1s;
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none;
+                transition: none;
+            }
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Campus Dashboard</h1>
+        <button onclick="changeTheme()">Change Theme</button>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Events</a>
+        <a href="#">Clubs</a>
+        <a href="#">Services</a>
+    </nav>
+
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Campus Events</h3>
+            <p>Annual Fest and College Programs</p>
+        </div>
+
+        <div class="card">
+            <h3>Student Clubs</h3>
+            <p>Technical and Cultural Clubs</p>
+        </div>
+
+        <div class="card">
+            <h3>Announcements</h3>
+            <p class="important">Exam starts next week</p>
+        </div>
+
+        <div class="card">
+            <h3>Campus Services</h3>
+            <p>Library, Canteen and Transport</p>
+        </div>
+
+    </div>
+
+    <script>
+        function changeTheme() {
+            if (document.body.getAttribute("data-theme") == "dark") {
+                document.body.removeAttribute("data-theme");
+            }
+            else {
+                document.body.setAttribute("data-theme", "dark");
+            }
+        }
+    </script>
+
+</body>
+</html>

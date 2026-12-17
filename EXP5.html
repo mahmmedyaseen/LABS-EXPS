@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment System</title>
+</head>
+<body>
+
+<h2>Online Course Enrollment Management System</h2>
+
+<label>Select Department:</label>
+<select id="department" onchange="displayStudents()">
+    <option value="All">All</option>
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+</select>
+
+<h3>Student Records</h3>
+<p id="records"></p>
+<h3>Student Names</h3>
+<p id="names"></p>
+<h3>JavaScript Students</h3>
+<p id="courseNames"></p>
+<h3>Total Enrolled in JavaScript</h3>
+<p id="total"></p>
+
+<script>
+const enrollments = [
+    {studentName:"Arun",rollNumber:"181",courseName:"JavaScript",department:"CSE",status:"Enrolled"},
+    {studentName:"Priya",rollNumber:"182",courseName:"React JS",department:"CSE",status:"Enrolled"},
+    {studentName:"Kumar",rollNumber:"183",courseName:"JavaScript",department:"CSE",status:"Pending"},
+    {studentName:"Divya",rollNumber:"184",courseName:"Python",department:"IT",status:"Enrolled"},
+    {studentName:"Ravi",rollNumber:"185",courseName:"Python",department:"IT",status:"Enrolled"}
+];
+
+function displayStudents() {
+    let dept = document.getElementById("department").value;
+
+    let filtered = enrollments.filter(s =>
+        dept === "All" || s.department === dept);
+
+    let output = "";
+    filtered.forEach(s => {
+        output += s.studentName + " - " + s.rollNumber +
+        " - " + s.courseName + " - " + s.status + "<br>";
+    });
+    document.getElementById("records").innerHTML = output;
+
+    let names = filtered.map(s => s.studentName);
+    document.getElementById("names").innerHTML = names.join(", ");
+
+    let jsStudents = filtered.filter(s =>
+        s.courseName === "JavaScript");
+
+    let jsNames = jsStudents.map(s => s.studentName);
+    document.getElementById("courseNames").innerHTML =
+        jsNames.join(", ") || "No students";
+
+    let count = filtered.reduce((total, s) => {
+        return total + (s.courseName === "JavaScript" &&
+        s.status === "Enrolled" ? 1 : 0);
+    }, 0);
+
+    document.getElementById("total").innerHTML = count;
+}
+
+displayStudents();
+</script>
+</body>
+</html>
